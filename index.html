@@ -166,15 +166,14 @@ h2 { font-size: 17px; letter-spacing: -.2px; }
 .empty-card .btn { margin: 0 auto; }
 
 /* ---------- fab ---------- */
-.fab {
-  position: fixed; right: max(16px, calc((100vw - 560px) / 2 + 16px));
-  bottom: calc(var(--tab-h) + var(--safe-b) + 16px); z-index: 30;
-  display: flex; align-items: center; gap: 6px;
-  background: var(--green); color: #fff; font-weight: 600; font-size: 15px;
-  padding: 13px 18px; border-radius: 999px;
-  box-shadow: 0 10px 24px rgba(38, 100, 74, .32);
+.tab.add { flex: 0 0 76px; justify-content: center; padding-top: 0; }
+.add-circle {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--green); color: #fff; font-size: 27px; font-weight: 400;
+  display: grid; place-items: center; line-height: 1;
+  margin-top: -16px; box-shadow: 0 8px 18px rgba(38, 100, 74, .32);
 }
-.fab:active { transform: scale(.97); }
+.tab.add:active .add-circle { transform: scale(.94); }
 
 /* ---------- tabbar ---------- */
 .tabbar {
@@ -547,6 +546,9 @@ select.input {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>
         统计
       </button>
+      <button class="tab add" id="fabAdd" aria-label="记录饮食">
+        <span class="add-circle">＋</span>
+      </button>
       <button class="tab" data-tab="settings" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
         我的
@@ -554,7 +556,6 @@ select.input {
     </div>
   </nav>
 
-  <button class="fab" id="fabAdd">＋ 记录</button>
 </div>
 
 <!-- ============ 记录面板 ============ -->
@@ -1968,7 +1969,6 @@ function switchTab(tab) {
   $('#view-record').hidden = tab !== 'record';
   $('#view-stats').hidden = tab !== 'stats';
   $('#view-settings').hidden = tab !== 'settings';
-  $('#fabAdd').hidden = tab !== 'record';
   if (tab === 'record') renderRecord();
   if (tab === 'stats') renderStats();
   if (tab === 'settings') { renderSettings(); }
